@@ -57,19 +57,13 @@ function draw() {
     return;
   }
   var u = d.user;
-  var cons = d.consents.map(function (c) {
-    return '<div class="sw"><div>' + esc(c.purpose === 'directory' ? 'บัญชีผู้ใช้กลาง' : c.purpose) + '<div class="sub">' + (c.given && c.current ? 'ยินยอมแล้ว' : c.given ? 'ต้องยืนยันใหม่ (ข้อความเปลี่ยนแล้ว)' : 'ยังไม่ได้ยินยอม') + '</div></div><button class="' + (c.given && c.current ? 'on' : '') + '" data-p="' + esc(c.purpose) + '" data-g="' + (c.given && c.current ? '0' : '1') + '">' + (c.given && c.current ? 'ถอน' : 'ยินยอม') + '</button></div>';
-  }).join('');
   $('#app').innerHTML = '<h1>บัญชีของฉัน</h1>' + banner() + (d.active ? '' : '<div class="notice bad">บัญชีนี้ถูกปิดใช้งานหรือหมดอายุ กรุณาติดต่อแอดมิน</div>') +
     '<div class="card"><h2>' + esc(u.name) + '</h2><span class="chip">' + esc(u.type) + '</span>' + (u.student_id ? '<span class="chip">' + esc(u.student_id) + '</span>' : '') + (u.org_id ? '<span class="chip">' + esc(u.org_id) + '</span>' : '') + '<span class="chip ok">LINE นี้ผูกแล้ว</span>' +
     '<div class="sub" style="margin-top:8px">อีเมล: ' + (d.emails.map(function (e) { return esc(e.email) + (e.verified ? '' : ' (ยังไม่ยืนยัน)'); }).join(', ') || 'ยังไม่มี') + '</div>' +
     '<div class="sub">ระบบที่ใช้ได้: ' + (d.access.map(function (a) { return esc(a.system) + ' (' + esc(a.role) + ')'; }).join(', ') || 'ยังไม่มี') + '</div></div>' +
     '<div class="card"><h2>เพิ่มอีเมลอีกอัน (เช่น Gmail)</h2>' + (M.em
       ? '<div class="sub">ส่งรหัส 2 ชุดแล้ว: ชุดที่ 1 ไปที่อีเมลเดิม ชุดที่ 2 ไปที่ ' + esc(M.em) + '</div><div class="row"><div><label>รหัสชุดที่ 1</label><input class="in" id="c1" inputmode="numeric" maxlength="6"></div><div><label>รหัสชุดที่ 2</label><input class="in" id="c2" inputmode="numeric" maxlength="6"></div></div><button class="btn" id="em2">ยืนยันเพิ่มอีเมล</button><button class="btn ghost" id="em0">ยกเลิก</button>'
-      : '<input class="in" id="em" type="email" placeholder="you@gmail.com"><button class="btn" id="em1">ส่งรหัสยืนยัน</button><div class="hint">ต้องยืนยันทั้งอีเมลเดิมและอีเมลใหม่ เพื่อป้องกันผู้อื่นเพิ่มอีเมลเข้าบัญชีคุณ</div>') + '</div>' +
-    '<div class="card"><h2>ความยินยอม (PDPA)</h2><div class="consent">' + esc(d.consent_text) + '</div>' + cons + '</div>' +
-    '<div class="card"><h2>ขอดู / แก้ไข / ลบข้อมูลของฉัน</h2><div class="row"><select class="in" id="rk"><option>ดู</option><option>แก้</option><option>ลบ</option></select></div><label>รายละเอียด (ถ้ามี)</label><input class="in" id="rn" maxlength="300"><button class="btn ghost" id="rq">ส่งคำขอ</button>' +
-    (d.requests.length ? '<div class="hint">คำขอล่าสุด: ' + d.requests.map(function (r) { return esc(r.kind) + ' (' + esc(r.status) + ')'; }).join(' · ') + '</div>' : '') + '</div>';
+      : '<input class="in" id="em" type="email" placeholder="you@gmail.com"><button class="btn" id="em1">ส่งรหัสยืนยัน</button><div class="hint">ต้องยืนยันทั้งอีเมลเดิมและอีเมลใหม่ เพื่อป้องกันผู้อื่นเพิ่มอีเมลเข้าบัญชีคุณ</div>') + '</div>';
   if ($('#em1')) $('#em1').onclick = function () {
     var e = $('#em').value.trim(); busy(this, true);
     api('emailAddRequest', { email: e }).then(function (r) { M.em = e; note(r.message); draw(); }).catch(function (x) { note(x.message, true); draw(); });
@@ -78,13 +72,6 @@ function draw() {
   if ($('#em2')) $('#em2').onclick = function () {
     busy(this, true);
     api('emailAddVerify', { email: M.em, code1: $('#c1').value.trim(), code2: $('#c2').value.trim() }).then(function () { M.em = null; note('เพิ่มอีเมลแล้ว'); return load(); }).catch(function (x) { note(x.message, true); draw(); });
-  };
-  document.querySelectorAll('.sw button').forEach(function (b) {
-    b.onclick = function () { busy(b, true); api('consent', { purpose: b.dataset.p, give: b.dataset.g === '1' }).then(function () { note('บันทึกแล้ว'); return load(); }).catch(function (x) { note(x.message, true); draw(); }); };
-  });
-  $('#rq').onclick = function () {
-    busy(this, true);
-    api('dataRequest', { kind: $('#rk').value, note: $('#rn').value }).then(function () { note('ส่งคำขอแล้ว แอดมินจะดำเนินการ'); return load(); }).catch(function (x) { note(x.message, true); draw(); });
   };
 }
 function start() {
