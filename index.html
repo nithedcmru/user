@@ -1,29 +1,55 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>บัญชีผู้ใช้ · ผูก LINE</title>
+<title>ระบบภาควิชา</title>
 <style>
-:root{--ink:#1D2433;--mut:#667085;--line:#E3E7EE;--pri:#06A24C;--bad:#B42318}
+:root{--navy:#0B2B6B;--orange:#F7931E;--ink:#1D2433;--mut:#667085;--line:#E3E7EE;--pri:#0B2B6B;--ok:#14803C;--bad:#B42318}
 *{box-sizing:border-box}body{margin:0;background:#F4F6FA;color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Noto Sans Thai','Sarabun',sans-serif}
-main{max-width:480px;margin:0 auto;padding:16px 14px 50px}h1{font-size:19px;margin:6px 0 12px}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}.card h2{font-size:15.5px;margin:0 0 8px}
+.top{background:var(--navy);color:#fff;border-bottom:3px solid var(--orange)}
+.top-in{max-width:520px;margin:0 auto;padding:12px 14px;display:flex;align-items:center;gap:10px;position:relative}
+.top b{display:block;font-size:16px;line-height:1.3}.top .s{font-size:12px;opacity:.8}.ttl{flex:1;min-width:0}
+.back{border:0;background:transparent;color:#fff;font-size:22px;line-height:1;padding:2px 6px 2px 0;cursor:pointer}
+.usr{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;max-width:48%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.menu{position:absolute;right:14px;top:52px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;min-width:180px;box-shadow:0 6px 20px rgba(16,24,40,.18);z-index:9;overflow:hidden}
+.menu button{display:block;width:100%;text-align:left;border:0;background:#fff;font:inherit;font-size:15px;padding:12px 14px;cursor:pointer}.menu button+button{border-top:1px solid var(--line)}
+main{max-width:520px;margin:0 auto;padding:14px 14px 50px}
+.sys{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;color:inherit;text-decoration:none;padding:12px 14px 12px 0;width:100%;text-align:left;font:inherit;cursor:pointer}
+.sys .bar{align-self:stretch;flex:none;width:6px;margin:-12px 0;background:var(--c)}
+.ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center}
+.ic svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sys>div:last-child{flex:1;min-width:0}.nm{font-size:16.5px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.nm.lt{font-weight:500}
+.bds{margin-top:5px;display:flex;flex-wrap:wrap;gap:6px}
+.bd{display:inline-block;border-radius:999px;padding:1px 11px;font-size:13px;background:#EEF1F6;color:#475467}
+.bd.warning{background:#FDF3DC;color:#8A5A00}.bd.info{background:#E6EEFB;color:#1F4FB4}.bd.success{background:#E3F4EC;color:#14803C}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}.card h2{font-size:16px;margin:0 0 8px}
 .in{width:100%;border:1px solid #CBD2DE;border-radius:10px;padding:11px 12px;font:inherit;background:#fff}
-.btn{width:100%;border:0;background:var(--pri);color:#fff;border-radius:10px;padding:12px;font:inherit;font-weight:700;margin-top:10px}
+.btn{width:100%;border:0;background:var(--pri);color:#fff;border-radius:10px;padding:12px;font:inherit;font-weight:700;margin-top:10px;cursor:pointer}
 .btn.ghost{background:#fff;color:var(--pri);border:1px solid var(--pri)}.btn:disabled{opacity:.5}
-.sub{font-size:13.5px;color:var(--mut)}.hint{font-size:13px;color:var(--mut);margin-top:6px}
-.chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:12.5px;background:#EEF1F6;color:#475467;margin:0 4px 2px 0}.chip.ok{background:#E3F4EC;color:#14803C}
+.sub{font-size:13.5px;color:var(--mut)}.hint{font-size:13px;color:var(--mut);margin-top:6px}.c{text-align:center}
 .notice{border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:10px;background:#E3F4EC;color:#14573A}.notice.bad{background:#FDECEC;color:#8A1F1F}
 label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}.row{display:flex;gap:8px}.row>*{flex:1}
-.sw{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.sw:first-of-type{border-top:0}
-.sw button{border:1px solid var(--pri);background:#fff;color:var(--pri);border-radius:999px;padding:5px 14px;font:inherit}.sw button.on{background:var(--pri);color:#fff}
-.consent{background:#F8FAFC;border-radius:8px;padding:8px 10px;font-size:13.5px;margin-bottom:6px}
-</style></head><body><main id="app"><div class="card">กำลังโหลด…</div></main>
+.who{display:flex;gap:12px;align-items:center;margin-bottom:4px}.av{width:48px;height:48px;border-radius:50%;background:#E6EEFB;color:#1F4FB4;display:flex;align-items:center;justify-content:center;font-weight:600;flex:none}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.rw .k{font-size:12.5px;color:var(--mut)}.rw .v{word-break:break-all}
+.load{text-align:center;color:var(--mut);padding:30px 0}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-books" viewBox="0 0 24 24"><path d="M4 4v16"/><path d="M8 7v13"/><path d="M12 5v15"/><path d="M16.2 6.2l3.6 13.6"/></symbol>
+<symbol id="i-presentation" viewBox="0 0 24 24"><path d="M3 4h18"/><path d="M5 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4"/><path d="M12 15v3"/><path d="M8 21l4-3 4 3"/><path d="M8.5 11.5l2.5-2.5 2 2 2.5-3"/></symbol>
+<symbol id="i-files" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></symbol>
+<symbol id="i-app" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+</defs></svg>
+<div class="top"><div class="top-in" id="top"></div></div>
+<main id="app"><div class="load">กำลังโหลด…</div></main>
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <script>
-// ===== ตั้งค่า 2 ค่านี้ก่อนอัปโหลดขึ้น GitHub Pages =====
+// ===== ตั้งค่า =====
 var LIFF_ID = '2010318063-jNHfmEEy';          // LIFF ID ของหน้านี้ (เปิด scope openid ใน LIFF)
 var API_URL = 'https://script.google.com/macros/s/AKfycbxSeXr_MTA7mPxxe9XYvIs6ADVghj0HOafZZsjVd76lWcoV5D00tvcL9L4CfX9RmND7/exec';      // URL เว็บแอปของ Directory (deploy แบบ "ฉัน" + "ทุกคน")
-// =========================================================
-var M = { d: null, step: 'who', who: '', msg: '', bad: false, em: null };
+var HUB_TITLE = 'ระบบภาควิชา', HUB_SUB = 'ภาควิชานิเทศศาสตร์ มรภ.เชียงใหม่';
+var CHECK_MS = 5000;                           // รอคำตอบป้ายสถานะจากแต่ละระบบไม่เกินกี่ ms (เกินแล้วแสดงการ์ดโดยไม่มีป้าย)
+// ===================
+var M = { d: null, view: 'hub', step: 'who', who: '', msg: '', bad: false, em: null, menu: false, info: false, mask: '', mins: 10, stu: false, ready: false };
 function $(s) { return document.querySelector(s); }
 function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function api(action, data) {
@@ -34,36 +60,91 @@ function api(action, data) {
 function note(m, bad) { M.msg = m; M.bad = !!bad; }
 function banner() { return M.msg ? '<div class="notice' + (M.bad ? ' bad' : '') + '">' + esc(M.msg) + '</div>' : ''; }
 function busy(b, on) { if (b) b.disabled = on; }
-function load() {
-  return api('me').then(function (d) { M.d = d; draw(); }).catch(function (e) { M.d = null; $('#app').innerHTML = '<div class="card"><div class="notice bad">' + esc(e.message) + '</div><button class="btn ghost" onclick="location.reload()">ลองใหม่</button></div>'; });
+function ic(n) { return '<svg><use href="#i-' + (['books', 'presentation', 'files', 'user', 'box'].indexOf(n) >= 0 ? n : 'app') + '"/></svg>'; }
+function colorOk(c) { return /^#[0-9a-fA-F]{3,8}$/.test(c || '') ? c : '#2B4DAF'; }
+function header(title, sub, opt) {
+  opt = opt || {};
+  $('#top').innerHTML = (opt.back ? '<button class="back" id="bk" aria-label="กลับ">‹</button>' : '') +
+    '<div class="ttl"><b>' + esc(title) + '</b><span class="s">' + esc(sub) + '</span></div>' +
+    (opt.user ? '<button class="usr" id="um">' + esc(opt.user) + ' ▾</button>' : '') +
+    (opt.user && M.menu ? '<div class="menu"><button id="m1">บัญชีของฉัน</button>' + (liff.isInClient() ? '' : '<button id="m2">ออกจากระบบ</button>') + '</div>' : '');
+  var bk = $('#bk'); if (bk) bk.onclick = function () { M.view = 'hub'; M.info = false; note(''); draw(); };
+  var um = $('#um'); if (um) um.onclick = function () { M.menu = !M.menu; draw(); };
+  var m1 = $('#m1'); if (m1) m1.onclick = function () { M.menu = false; M.view = 'account'; note(''); draw(); };
+  var m2 = $('#m2'); if (m2) m2.onclick = function () { liff.logout(); location.reload(); };
 }
-function draw() {
-  var d = M.d;
-  if (!d.linked) {
-    $('#app').innerHTML = '<h1>ผูกบัญชี LINE</h1>' + banner() + '<div class="card">' +
-      (M.step === 'who'
-        ? '<h2>ยืนยันตัวตน</h2><div class="sub">กรอกรหัสนักศึกษา (8 หลัก) หรืออีเมลที่ลงทะเบียนไว้ ระบบจะส่งรหัส OTP ไปที่อีเมลของคุณ</div><label>รหัสนักศึกษา หรือ อีเมล</label><input class="in" id="who" autocomplete="off" value="' + esc(M.who) + '"><button class="btn" id="go1">ขอรหัส OTP</button>'
-        : '<h2>กรอกรหัส OTP</h2><div class="sub">ดูรหัส 6 หลักในอีเมล (ตรวจโฟลเดอร์สแปมด้วย) หมดอายุตามเวลาที่ระบบแจ้ง</div><label>รหัส OTP</label><input class="in" id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="btn" id="go2">ยืนยันและผูก LINE นี้</button><button class="btn ghost" id="back1">กลับ / ขอรหัสใหม่</button>') +
-      '</div><div class="hint">เปลี่ยนมือถือหรือบัญชี LINE ใหม่? เปิดหน้านี้จาก LINE ใหม่แล้วยืนยันตัวตนอีกครั้ง LINE เดิมจะถูกยกเลิกอัตโนมัติ</div>';
-    var g1 = $('#go1'), g2 = $('#go2');
-    if (g1) g1.onclick = function () {
-      M.who = $('#who').value.trim(); busy(g1, true);
-      api('otpRequest', { who: M.who }).then(function (r) { M.step = 'code'; note(r.message); draw(); }).catch(function (e) { note(e.message, true); draw(); });
-    };
-    if (g2) { g2.onclick = function () {
-      busy(g2, true);
-      api('otpVerify', { who: M.who, code: $('#code').value.trim() }).then(function () { M.step = 'who'; note('ผูกบัญชี LINE นี้เรียบร้อยแล้ว'); return load(); }).catch(function (e) { note(e.message, true); draw(); });
-    }; $('#back1').onclick = function () { M.step = 'who'; note(''); draw(); }; }
-    return;
+function fullName(u) { return ((u.title || '') + (u.name || '')).trim(); }
+
+/* ---------- ตรวจป้ายสถานะ/ซ่อนการ์ดจากแต่ละระบบ ---------- */
+function checkCard(c) {
+  if (!c.check_url) return Promise.resolve();
+  var p = fetch(c.check_url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'api', fn: 'api_hubStatus', args: [liff.getIDToken()] }) })
+    .then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) throw new Error(j.error); return j.data || {}; });
+  return p.then(function (d) { c.st = d; if (M.ready) draw(); }).catch(function () { c.st = {}; });   // ไม่ตอบ/ผิดพลาด → แสดงการ์ดโดยไม่มีป้าย
+}
+function load() {
+  M.ready = false;
+  return api('hub').then(function (d) {
+    M.d = d;
+    if (!d.linked || !d.cards || !d.cards.length) { M.ready = true; draw(); return; }
+    d.cards.forEach(function (c) { c.st = null; });
+    $('#app').innerHTML = '<div class="load">กำลังตรวจสถานะระบบ…</div>';
+    header(HUB_TITLE, HUB_SUB, d.staff ? { user: fullName(d.user) } : {});
+    var all = Promise.all(d.cards.map(checkCard));
+    var wait = new Promise(function (res) { setTimeout(res, CHECK_MS); });
+    return Promise.race([all, wait]).then(function () { M.ready = true; draw(); });
+  }).catch(function (e) { M.d = null; header(HUB_TITLE, HUB_SUB); $('#app').innerHTML = '<div class="card"><div class="notice bad">' + esc(e.message) + '</div><button class="btn ghost" onclick="location.reload()">ลองใหม่</button></div>'; });
+}
+
+/* ---------- หน้าจอ ---------- */
+function cardHtml(c) {
+  var bds = (c.st && c.st.badges || []).map(function (b) { return '<span class="bd ' + esc(b.k) + '">' + esc(b.t) + '</span>'; }).join('') + (c.tag ? '<span class="bd">' + esc(c.tag) + '</span>' : '');
+  return '<a class="sys" style="--c:' + colorOk(c.color) + '" href="' + esc(c.url) + '"><span class="bar"></span><span class="ic">' + ic(c.icon) + '</span><div><div class="nm' + (c.key === 'classroom' ? ' lt' : '') + '">' + esc(c.name) + '</div>' + (bds ? '<div class="bds">' + bds + '</div>' : '') + '</div></a>';
+}
+function drawHub() {
+  var d = M.d, u = d.user;
+  header(HUB_TITLE, HUB_SUB, d.staff ? { user: fullName(u) } : {});
+  var h = banner() + (d.active ? '' : '<div class="notice bad">บัญชีนี้ถูกปิดใช้งานหรือหมดอายุ กรุณาติดต่อแอดมิน</div>');
+  var vis = (d.cards || []).filter(function (c) { return !(c.st && c.st.show === false); });
+  h += vis.map(cardHtml).join('');
+  if (!d.staff) h += '<button class="sys" id="acc" style="--c:#5F6B8A"><span class="bar"></span><span class="ic">' + ic('user') + '</span><div><div class="nm">บัญชีของฉัน</div></div></button>';
+  if (!vis.length && d.active) h += '<div class="card sub c">ยังไม่มีระบบที่เปิดให้บัญชีนี้ใช้งาน</div>';
+  $('#app').innerHTML = h;
+  var a = $('#acc'); if (a) a.onclick = function () { M.view = 'account'; note(''); draw(); };
+}
+function drawAccount() {
+  var d = M.d, u = d.user, stu = !d.staff;
+  header('บัญชีของฉัน', HUB_SUB, { back: true });
+  var ini = ((u.first_name || u.name || '').charAt(0) + (u.last_name || '').charAt(0)) || '•';
+  var emails = (d.emails || []);
+  var h = banner() + '<div class="card"><div class="who"><div class="av">' + esc(ini) + '</div><div><div style="font-size:16.5px;font-weight:600">' + esc(fullName(u)) + '</div><div class="sub">' + esc(u.type) + (u.student_id ? ' · รหัส ' + esc(u.student_id) : '') + '</div></div></div>';
+  if (stu) {
+    h += '<div class="rw"><div><div class="k">อีเมลมหาวิทยาลัย</div><div class="v">' + (emails.length ? esc(emails[0].email) : '—') + '</div><div class="k" style="margin-top:2px">รหัส OTP จะถูกส่งไปที่อีเมลนี้</div></div></div>';
+  } else {
+    h += emails.length ? emails.map(function (e, i) { return '<div class="rw"><div><div class="k">' + (i ? 'อีเมลอื่น' : 'อีเมล') + (e.verified ? '' : ' (ยังไม่ยืนยัน)') + '</div><div class="v">' + esc(e.email) + '</div></div></div>'; }).join('') : '<div class="rw"><div><div class="k">อีเมล</div><div class="v">ยังไม่มี</div></div></div>';
+    h += '<div class="k sub" style="margin-top:2px">รหัส OTP จะถูกส่งไปที่อีเมลที่ยืนยันแล้วของบัญชีนี้</div>';
   }
-  var u = d.user;
-  $('#app').innerHTML = '<h1>บัญชีของฉัน</h1>' + banner() + (d.active ? '' : '<div class="notice bad">บัญชีนี้ถูกปิดใช้งานหรือหมดอายุ กรุณาติดต่อแอดมิน</div>') +
-    '<div class="card"><h2>' + esc(u.name) + '</h2><span class="chip">' + esc(u.type) + '</span>' + (u.student_id ? '<span class="chip">' + esc(u.student_id) + '</span>' : '') + (u.org_id ? '<span class="chip">' + esc(u.org_id) + '</span>' : '') + '<span class="chip ok">LINE นี้ผูกแล้ว</span>' +
-    '<div class="sub" style="margin-top:8px">อีเมล: ' + (d.emails.map(function (e) { return esc(e.email) + (e.verified ? '' : ' (ยังไม่ยืนยัน)'); }).join(', ') || 'ยังไม่มี') + '</div>' +
-    '<div class="sub">ระบบที่ใช้ได้: ' + (d.access.map(function (a) { return esc(a.system) + ' (' + esc(a.role) + ')'; }).join(', ') || 'ยังไม่มี') + '</div></div>' +
-    '<div class="card"><h2>เพิ่มอีเมลอีกอัน (เช่น Gmail)</h2>' + (M.em
+  h += '<div class="rw"><div><div class="k">บัญชี LINE</div><div class="v">ผูกแล้ว</div></div><span class="bd success">ใช้งานอยู่</span></div></div>';
+  h += '<button class="btn ghost" id="chg" style="margin-top:0">เปลี่ยนบัญชี LINE</button>';
+  if (M.info) {
+    h += '<div class="card" style="margin-top:10px"><div class="sub">เปิดหน้านี้จาก <b>LINE บัญชีใหม่</b> (ใช้ลิงก์ด้านล่าง) ระบบจะให้กรอก' + (stu ? 'รหัสนักศึกษา แล้วส่งรหัส OTP ไปยังอีเมลมหาวิทยาลัย (@g.cmru.ac.th)' : 'อีเมลที่ลงทะเบียนไว้ แล้วส่งรหัส OTP ไปยังอีเมลนั้น') + ' เมื่อยืนยันแล้ว LINE บัญชีเดิมจะใช้งานไม่ได้</div>' +
+      '<div class="v" style="margin-top:8px;font-size:14px">https://liff.line.me/' + esc(LIFF_ID) + '</div><button class="btn ghost" id="cp">คัดลอกลิงก์</button></div>';
+  } else {
+    h += '<div class="hint c">ยืนยันด้วยรหัส OTP ที่ส่งไปยัง' + (stu ? 'อีเมลมหาวิทยาลัย' : 'อีเมลของคุณ') + '</div>';
+  }
+  if (!stu) {
+    h += '<div class="card" style="margin-top:14px"><h2>เพิ่มอีเมลอีกอัน (เช่น Gmail)</h2>' + (M.em
       ? '<div class="sub">ส่งรหัส 2 ชุดแล้ว: ชุดที่ 1 ไปที่อีเมลเดิม ชุดที่ 2 ไปที่ ' + esc(M.em) + '</div><div class="row"><div><label>รหัสชุดที่ 1</label><input class="in" id="c1" inputmode="numeric" maxlength="6"></div><div><label>รหัสชุดที่ 2</label><input class="in" id="c2" inputmode="numeric" maxlength="6"></div></div><button class="btn" id="em2">ยืนยันเพิ่มอีเมล</button><button class="btn ghost" id="em0">ยกเลิก</button>'
       : '<input class="in" id="em" type="email" placeholder="you@gmail.com"><button class="btn" id="em1">ส่งรหัสยืนยัน</button><div class="hint">ต้องยืนยันทั้งอีเมลเดิมและอีเมลใหม่ เพื่อป้องกันผู้อื่นเพิ่มอีเมลเข้าบัญชีคุณ</div>') + '</div>';
+  }
+  h += '<div class="hint c" style="margin-top:14px">ข้อมูลชื่อและรหัสแก้ไขไม่ได้ หากไม่ถูกต้องให้ติดต่ออาจารย์หรือเจ้าหน้าที่ภาควิชา</div>';
+  $('#app').innerHTML = h;
+  $('#chg').onclick = function () { M.info = !M.info; draw(); };
+  var cp = $('#cp'); if (cp) cp.onclick = function () {
+    var t = 'https://liff.line.me/' + LIFF_ID;
+    try { navigator.clipboard.writeText(t).then(function () { note('คัดลอกลิงก์แล้ว'); draw(); }, function () { note('คัดลอกไม่ได้ กรุณาแตะค้างที่ลิงก์เพื่อคัดลอก', true); draw(); }); }
+    catch (e) { note('คัดลอกไม่ได้ กรุณาแตะค้างที่ลิงก์เพื่อคัดลอก', true); draw(); }
+  };
   if ($('#em1')) $('#em1').onclick = function () {
     var e = $('#em').value.trim(); busy(this, true);
     api('emailAddRequest', { email: e }).then(function (r) { M.em = e; note(r.message); draw(); }).catch(function (x) { note(x.message, true); draw(); });
@@ -71,11 +152,36 @@ function draw() {
   if ($('#em0')) $('#em0').onclick = function () { M.em = null; note(''); draw(); };
   if ($('#em2')) $('#em2').onclick = function () {
     busy(this, true);
-    api('emailAddVerify', { email: M.em, code1: $('#c1').value.trim(), code2: $('#c2').value.trim() }).then(function () { M.em = null; note('เพิ่มอีเมลแล้ว'); return load(); }).catch(function (x) { note(x.message, true); draw(); });
+    api('emailAddVerify', { email: M.em, code1: $('#c1').value.trim(), code2: $('#c2').value.trim() }).then(function () { M.em = null; note('เพิ่มอีเมลแล้ว'); return load().then(function () { M.view = 'account'; draw(); }); }).catch(function (x) { note(x.message, true); draw(); });
   };
 }
+function drawLink() {
+  header('ผูกบัญชี LINE', HUB_SUB);
+  var stu = /^\d{8}$/.test(M.who) || (M.step === 'code' && M.stu);
+  $('#app').innerHTML = banner() + '<div class="card">' +
+    (M.step === 'who'
+      ? '<h2>ผูก / เปลี่ยนบัญชี LINE</h2><div class="sub">นักศึกษา: กรอกรหัสนักศึกษา (8 หลัก) ระบบจะส่งรหัส OTP 6 หลักไปยังอีเมลมหาวิทยาลัย (@g.cmru.ac.th)<br>อาจารย์/บุคลากร: กรอกอีเมลที่ลงทะเบียนไว้</div><label>รหัสนักศึกษา หรือ อีเมล</label><input class="in" id="who" autocomplete="off" value="' + esc(M.who) + '"><button class="btn" id="go1">ขอรหัส OTP</button>'
+      : '<h2>กรอกรหัส OTP</h2><div class="sub">ส่งรหัสแล้วไปที่ ' + esc(M.mask) + ' · ดูรหัส 6 หลักใน' + (stu ? 'อีเมลมหาวิทยาลัย' : 'อีเมล') + ' (ตรวจโฟลเดอร์สแปมด้วย) ใช้ได้ ' + esc(M.mins) + ' นาที</div><label>รหัส OTP</label><input class="in" id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="btn" id="go2">ยืนยันและผูก LINE นี้</button><button class="btn ghost" id="back1">กลับ / ขอรหัสใหม่</button>') +
+    '</div><div class="hint">เปลี่ยนมือถือหรือบัญชี LINE ใหม่? เปิดหน้านี้จาก LINE ใหม่แล้วยืนยันตัวตนอีกครั้ง ถ้ารหัสนี้มี LINE อื่นผูกอยู่ จะถูกแทนที่ด้วย LINE บัญชีนี้</div>';
+  var g1 = $('#go1'), g2 = $('#go2');
+  if (g1) g1.onclick = function () {
+    M.who = $('#who').value.trim(); busy(g1, true);
+    api('otpRequest', { who: M.who }).then(function (r) { M.step = 'code'; M.mask = r.mask || ''; M.mins = r.minutes || 10; M.stu = !!r.student; note(''); draw(); }).catch(function (e) { note(e.message, true); draw(); });
+  };
+  if (g2) { g2.onclick = function () {
+    busy(g2, true);
+    api('otpVerify', { who: M.who, code: $('#code').value.trim() }).then(function () { M.step = 'who'; M.view = 'hub'; note('ผูกบัญชี LINE นี้เรียบร้อยแล้ว'); return load(); }).catch(function (e) { note(e.message, true); draw(); });
+  }; $('#back1').onclick = function () { M.step = 'who'; note(''); draw(); }; }
+}
+function draw() {
+  if (!M.d) return;
+  if (!M.d.linked) return drawLink();
+  if (M.view === 'account') return drawAccount();
+  drawHub();
+}
 function start() {
-  if (LIFF_ID.indexOf('YOUR_') === 0 || API_URL.indexOf('YOUR_') === 0) { $('#app').innerHTML = '<div class="card"><div class="notice bad">ยังไม่ได้ตั้งค่า LIFF_ID และ API_URL ในไฟล์ relink.html</div></div>'; return; }
+  if (LIFF_ID.indexOf('YOUR_') === 0 || API_URL.indexOf('YOUR_') === 0) { $('#app').innerHTML = '<div class="card"><div class="notice bad">ยังไม่ได้ตั้งค่า LIFF_ID และ API_URL ในไฟล์ index.html</div></div>'; return; }
+  header(HUB_TITLE, HUB_SUB);
   liff.init({ liffId: LIFF_ID }).then(function () {
     if (!liff.isLoggedIn()) { liff.login(); return; }
     return load();
