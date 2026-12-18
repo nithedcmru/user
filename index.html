@@ -49,7 +49,8 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbxSeXr_MTA7mPxxe9XYvIs6AD
 var HUB_TITLE = 'ระบบภาควิชา', HUB_SUB = 'ภาควิชานิเทศศาสตร์ มรภ.เชียงใหม่';
 var CHECK_MS = 5000;                           // รอคำตอบป้ายสถานะจากแต่ละระบบไม่เกินกี่ ms (เกินแล้วแสดงการ์ดโดยไม่มีป้าย)
 // ===================
-var M = { d: null, view: 'hub', step: 'who', who: '', msg: '', bad: false, em: null, menu: false, info: false, mask: '', mins: 10, stu: false, ready: false };
+var ENTRY = (function () { var t = location.search + ' ' + location.hash + ' ' + (new URLSearchParams(location.search).get('liff.state') || ''); return /account/.test(t) ? 'account' : 'hub'; })();
+var M = { d: null, view: ENTRY, step: 'who', who: '', msg: '', bad: false, em: null, menu: false, info: false, mask: '', mins: 10, stu: false, ready: false };
 function $(s) { return document.querySelector(s); }
 function esc(s) { return String(s === null || s === undefined ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function api(action, data) {
@@ -156,12 +157,12 @@ function drawAccount() {
   };
 }
 function drawLink() {
-  header('ผูกบัญชี LINE', HUB_SUB);
+  header('ลงทะเบียนใช้งาน', HUB_SUB);
   var stu = /^\d{8}$/.test(M.who) || (M.step === 'code' && M.stu);
   $('#app').innerHTML = banner() + '<div class="card">' +
     (M.step === 'who'
-      ? '<h2>ผูก / เปลี่ยนบัญชี LINE</h2><div class="sub">นักศึกษา: กรอกรหัสนักศึกษา (8 หลัก) ระบบจะส่งรหัส OTP 6 หลักไปยังอีเมลมหาวิทยาลัย (@g.cmru.ac.th)<br>อาจารย์/บุคลากร: กรอกอีเมลที่ลงทะเบียนไว้</div><label>รหัสนักศึกษา หรือ อีเมล</label><input class="in" id="who" autocomplete="off" value="' + esc(M.who) + '"><button class="btn" id="go1">ขอรหัส OTP</button>'
-      : '<h2>กรอกรหัส OTP</h2><div class="sub">ส่งรหัสแล้วไปที่ ' + esc(M.mask) + ' · ดูรหัส 6 หลักใน' + (stu ? 'อีเมลมหาวิทยาลัย' : 'อีเมล') + ' (ตรวจโฟลเดอร์สแปมด้วย) ใช้ได้ ' + esc(M.mins) + ' นาที</div><label>รหัส OTP</label><input class="in" id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="btn" id="go2">ยืนยันและผูก LINE นี้</button><button class="btn ghost" id="back1">กลับ / ขอรหัสใหม่</button>') +
+      ? '<h2>ลงทะเบียนใช้งาน</h2><div class="sub">นักศึกษา: กรอกรหัสนักศึกษา (8 หลัก) ระบบจะส่งรหัส OTP 6 หลักไปยังอีเมลมหาวิทยาลัย (@g.cmru.ac.th)<br>อาจารย์/บุคลากร: กรอกอีเมลที่ลงทะเบียนไว้</div><label>รหัสนักศึกษา หรือ อีเมล</label><input class="in" id="who" autocomplete="off" value="' + esc(M.who) + '"><button class="btn" id="go1">ขอรหัส OTP</button>'
+      : '<h2>กรอกรหัส OTP</h2><div class="sub">ส่งรหัสแล้วไปที่ ' + esc(M.mask) + ' · ดูรหัส 6 หลักใน' + (stu ? 'อีเมลมหาวิทยาลัย' : 'อีเมล') + ' (ตรวจโฟลเดอร์สแปมด้วย) ใช้ได้ ' + esc(M.mins) + ' นาที</div><label>รหัส OTP</label><input class="in" id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><button class="btn" id="go2">ยืนยันและลงทะเบียน</button><button class="btn ghost" id="back1">กลับ / ขอรหัสใหม่</button>') +
     '</div><div class="hint">เปลี่ยนมือถือหรือบัญชี LINE ใหม่? เปิดหน้านี้จาก LINE ใหม่แล้วยืนยันตัวตนอีกครั้ง ถ้ารหัสนี้มี LINE อื่นผูกอยู่ จะถูกแทนที่ด้วย LINE บัญชีนี้</div>';
   var g1 = $('#go1'), g2 = $('#go2');
   if (g1) g1.onclick = function () {
@@ -170,7 +171,7 @@ function drawLink() {
   };
   if (g2) { g2.onclick = function () {
     busy(g2, true);
-    api('otpVerify', { who: M.who, code: $('#code').value.trim() }).then(function () { M.step = 'who'; M.view = 'hub'; note('ผูกบัญชี LINE นี้เรียบร้อยแล้ว'); return load(); }).catch(function (e) { note(e.message, true); draw(); });
+    api('otpVerify', { who: M.who, code: $('#code').value.trim() }).then(function () { M.step = 'who'; M.view = ENTRY; note('ลงทะเบียนเรียบร้อยแล้ว'); return load(); }).catch(function (e) { note(e.message, true); draw(); });
   }; $('#back1').onclick = function () { M.step = 'who'; note(''); draw(); }; }
 }
 function draw() {
